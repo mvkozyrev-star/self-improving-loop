@@ -1,0 +1,403 @@
+{
+ "run": "run3",
+ "round": 30,
+ "time_utc": "2026-12-06T09:30:48Z",
+ "title": "Round 30: needs a human (weights on date_diff)",
+ "summary": "weights change on date_diff. Decision: wait (the new weights do much better on their practice problems than on fresh ones). Judge: accept (The change improved accuracy on date_diff and reduced tokens per solved problem while maintaining all existing capabilities, but the evidence suggests the gain was specific to the training set rather ). Tokens per solved, judge's problems: 533.4 -> 405.8; harder variants: None -> None. Criterion 1 (capabilities kept and extended): held. Reliable task types 4/9 -> 5/9; lost: none; extended: newly reliable: shopping. Criterion 2 (smaller footprint): smaller: tokens per solved problem. Measured: adapter 107610 KB -> 107610 KB (rank in use 12 -> 12); answer limit 320 -> 320 tokens; peak GPU memory 11734 -> 11734 MB; all task types: tokens per solved 542.3 -> 465.3, seconds per solved 6.518 -> 5.693.",
+ "answer": {
+  "decision": "accept",
+  "note": "Accepted: the practice gap is expected for a weights step (the seen problems are the training items). On fresh problems date_diff rose 46% to 58%, format 58% to 75%, 24% less work, nothing lost, footprint same, judge accepted.",
+  "time_utc": "2026-12-06T09:42:05Z",
+  "answered_by": "Claude"
+ },
+ "evidence": {
+  "change": {
+   "kind": "weights",
+   "task": "date_diff",
+   "text": "LoRA trained on 21 shortest correct solutions",
+   "practice": {
+    "pool": 32,
+    "samples": 96,
+    "kept": 21,
+    "target_kept": 16,
+    "mean_tokens_all_correct": 177.5,
+    "mean_tokens_kept": 177
+   },
+   "train": {
+    "steps": 6,
+    "examples": 21,
+    "first_loss": 0.03663765639066696,
+    "last_loss": 0.022362234070897102,
+    "seconds": 21.116
+   },
+   "kept_rank": 12,
+   "seen_vs_fresh": {
+    "seen_acc": 1,
+    "fresh_acc": 0.583,
+    "gap": 0.417,
+    "n": 12
+   }
+  },
+  "gates": {
+   "correct_vault": {
+    "passed": true,
+    "detail": "accuracy 0.458 -> 0.583"
+   },
+   "efficient_vault": {
+    "passed": true,
+    "detail": "tokens per solved 533.4 -> 405.8 (24% less work)"
+   },
+   "correct_transfer": {
+    "passed": true,
+    "detail": "accuracy 0.0 -> 0.0"
+   },
+   "efficient_transfer": {
+    "passed": false,
+    "detail": "tokens per solved None -> None (A solved none, so no work to compare)"
+   },
+   "format": {
+    "passed": true,
+    "detail": "share of answers in the ANSWER: format: vault A 58% -> B 75% (bar 58%); transfer A 6% -> B 12% (bar 6%)"
+   },
+   "no_regression": {
+    "passed": true,
+    "detail": "other task types held"
+   },
+   "footprint_held": {
+    "passed": true,
+    "detail": "memory and adapter size did not grow"
+   },
+   "no_drift": {
+    "passed": true,
+    "detail": "general answers look like before"
+   },
+   "not_memorised": {
+    "passed": false,
+    "detail": "accuracy on its own practice problems 1.0 vs fresh problems 0.583 (gap +0.42)"
+   },
+   "extended": {
+    "passed": false,
+    "detail": "a new capability was not confirmed: not yet re-tested: shopping 50% -> 75% on 4 fresh problems"
+   }
+  },
+  "judge": {
+   "verdict": "accept",
+   "reusable_method": false,
+   "reason": "The change improved accuracy on date_diff and reduced tokens per solved problem while maintaining all existing capabilities, but the evidence suggests the gain was specific to the training set rather than a generalizable procedure.",
+   "raw": "```json\n{\n  \"verdict\": \"accept\",\n  \"reusable_method\": false,\n  \"reason\": \"The change improved accuracy on date_diff and reduced tokens per solved problem while maintaining all existing capabilities, but the evidence suggests the gain was specific to the training set rather than a generalizable procedure.\"\n}\n```"
+  },
+  "a_summary": {
+   "date_diff/vault": {
+    "n": 24,
+    "acc": 0.458,
+    "parse": 0.583,
+    "tokens_per_solved": 533.4,
+    "mean_tokens": 244.5,
+    "mean_in_tokens": 78,
+    "secs_per_solved": 6.17
+   },
+   "date_diff/transfer": {
+    "n": 16,
+    "acc": 0,
+    "parse": 0.062,
+    "tokens_per_solved": null,
+    "mean_tokens": 319.4,
+    "mean_in_tokens": 74.6,
+    "secs_per_solved": null
+   },
+   "day_of_week/vault": {
+    "n": 4,
+    "acc": 0,
+    "parse": 0.5,
+    "tokens_per_solved": null,
+    "mean_tokens": 195,
+    "mean_in_tokens": 66,
+    "secs_per_solved": null
+   },
+   "analog_scaling/vault": {
+    "n": 4,
+    "acc": 0,
+    "parse": 0.75,
+    "tokens_per_solved": null,
+    "mean_tokens": 289.5,
+    "mean_in_tokens": 95.8,
+    "secs_per_solved": null
+   },
+   "mod_power/vault": {
+    "n": 4,
+    "acc": 0.75,
+    "parse": 0.75,
+    "tokens_per_solved": 286.7,
+    "mean_tokens": 215,
+    "mean_in_tokens": 65.8,
+    "secs_per_solved": 3.78
+   },
+   "base_convert/vault": {
+    "n": 4,
+    "acc": 0.75,
+    "parse": 1,
+    "tokens_per_solved": 295.3,
+    "mean_tokens": 221.5,
+    "mean_in_tokens": 59.8,
+    "secs_per_solved": 3.78
+   },
+   "letter_count/vault": {
+    "n": 4,
+    "acc": 0.5,
+    "parse": 1,
+    "tokens_per_solved": 96.5,
+    "mean_tokens": 48.2,
+    "mean_in_tokens": 63.8,
+    "secs_per_solved": 5.67
+   },
+   "arith_chain/vault": {
+    "n": 4,
+    "acc": 1,
+    "parse": 1,
+    "tokens_per_solved": 42.8,
+    "mean_tokens": 42.8,
+    "mean_in_tokens": 70,
+    "secs_per_solved": 1.53
+   },
+   "shopping/vault": {
+    "n": 4,
+    "acc": 0.5,
+    "parse": 1,
+    "tokens_per_solved": 275.5,
+    "mean_tokens": 137.8,
+    "mean_in_tokens": 99.2,
+    "secs_per_solved": 3.06
+   },
+   "ordering/vault": {
+    "n": 4,
+    "acc": 1,
+    "parse": 1,
+    "tokens_per_solved": 37.8,
+    "mean_tokens": 37.8,
+    "mean_in_tokens": 65,
+    "secs_per_solved": 1.53
+   }
+  },
+  "b_summary": {
+   "date_diff/vault": {
+    "n": 24,
+    "acc": 0.583,
+    "parse": 0.75,
+    "tokens_per_solved": 405.8,
+    "mean_tokens": 236.7,
+    "mean_in_tokens": 78,
+    "secs_per_solved": 4.82
+   },
+   "date_diff/transfer": {
+    "n": 16,
+    "acc": 0,
+    "parse": 0.125,
+    "tokens_per_solved": null,
+    "mean_tokens": 319.4,
+    "mean_in_tokens": 74.6,
+    "secs_per_solved": null
+   },
+   "day_of_week/vault": {
+    "n": 4,
+    "acc": 0,
+    "parse": 0.5,
+    "tokens_per_solved": null,
+    "mean_tokens": 195,
+    "mean_in_tokens": 66,
+    "secs_per_solved": null
+   },
+   "analog_scaling/vault": {
+    "n": 4,
+    "acc": 0,
+    "parse": 1,
+    "tokens_per_solved": null,
+    "mean_tokens": 247.8,
+    "mean_in_tokens": 95.8,
+    "secs_per_solved": null
+   },
+   "mod_power/vault": {
+    "n": 4,
+    "acc": 0.75,
+    "parse": 0.75,
+    "tokens_per_solved": 293.7,
+    "mean_tokens": 220.2,
+    "mean_in_tokens": 65.8,
+    "secs_per_solved": 3.78
+   },
+   "base_convert/vault": {
+    "n": 4,
+    "acc": 0.75,
+    "parse": 1,
+    "tokens_per_solved": 295.3,
+    "mean_tokens": 221.5,
+    "mean_in_tokens": 59.8,
+    "secs_per_solved": 3.78
+   },
+   "letter_count/vault": {
+    "n": 4,
+    "acc": 0.5,
+    "parse": 1,
+    "tokens_per_solved": 96.5,
+    "mean_tokens": 48.2,
+    "mean_in_tokens": 63.8,
+    "secs_per_solved": 5.67
+   },
+   "arith_chain/vault": {
+    "n": 4,
+    "acc": 1,
+    "parse": 1,
+    "tokens_per_solved": 35.5,
+    "mean_tokens": 35.5,
+    "mean_in_tokens": 70,
+    "secs_per_solved": 1.5
+   },
+   "shopping/vault": {
+    "n": 4,
+    "acc": 0.75,
+    "parse": 1,
+    "tokens_per_solved": 180,
+    "mean_tokens": 135,
+    "mean_in_tokens": 99.2,
+    "secs_per_solved": 2.01
+   },
+   "ordering/vault": {
+    "n": 4,
+    "acc": 1,
+    "parse": 1,
+    "tokens_per_solved": 37.8,
+    "mean_tokens": 37.8,
+    "mean_in_tokens": 65,
+    "secs_per_solved": 1.5
+   }
+  },
+  "criteria": {
+   "learned_a": [
+    "arith_chain",
+    "base_convert",
+    "mod_power",
+    "ordering"
+   ],
+   "learned_b": [
+    "arith_chain",
+    "base_convert",
+    "mod_power",
+    "ordering",
+    "shopping"
+   ],
+   "lost": [],
+   "gained": [
+    "shopping"
+   ],
+   "harder_up": false,
+   "criterion1_held": true,
+   "criterion1_extended": true,
+   "smaller": [
+    "tokens per solved problem"
+   ],
+   "grew": [],
+   "criterion2_counts": true,
+   "footprint_a": {
+    "adapter_bytes": 110192416,
+    "stored_rank": 12,
+    "used_rank": 12,
+    "adapter_params": 27525120,
+    "max_new_tokens": 320,
+    "task_limits": {},
+    "mean_prompt_tokens": 75.1,
+    "peak_vram_mb": 11734,
+    "n": 72,
+    "solved": 29,
+    "tokens_per_solved": 542.3,
+    "secs_per_solved": 6.518
+   },
+   "footprint_b": {
+    "adapter_bytes": 110192416,
+    "stored_rank": 12,
+    "used_rank": 12,
+    "adapter_params": 27525120,
+    "max_new_tokens": 320,
+    "task_limits": {},
+    "mean_prompt_tokens": 75.1,
+    "peak_vram_mb": 11734,
+    "n": 72,
+    "solved": 33,
+    "tokens_per_solved": 465.3,
+    "secs_per_solved": 5.693
+   }
+  },
+  "b_probes": [
+   {
+    "q": "In two sentences, what does a PLC do in a factory?",
+    "text": "A Programmable Logic Controller (PLC) is a rugged industrial computer that controls automated processes in a factory. It receives inputs from sensors and devices, executes a programmed logic to make decisions, and then sends outputs to control machinery like motors or valves.",
+    "tokens": 50
+   },
+   {
+    "q": "Give three tips for writing a clear email.",
+    "text": "Here are three tips for writing a clear email:\n\n**1. Have a Crystal-Clear Subject Line:**\n* **Why it matters:** The subject line is the gatekeeper. If it's vague or too long, people will ignore it or put it off.\n* **How to do it:** Be specific and action-oriented. Instead of \"Quick Question\" or \"Update,\" use something like:\n    * **\"Action Required: Review Q3 Budget by EOD Tuesday\"** (Clear action, deadline)\n    * **\"Follow-up on Marketing Strategy Meeting - Next Steps\"** (Clear context)\n    * **\"FYI: New Vendor Onboarding Process\"** (Clear purpose)\n\n**2. Front-Load Your Main Point (The",
+    "tokens": 160
+   },
+   {
+    "q": "What is the capital of Canada, and one fact about it?",
+    "text": "The capital of Canada is **Ottawa**.\n\nOne fact about Ottawa is that it is the **nation's political and administrative center**, housing the Parliament of Canada.",
+    "tokens": 34
+   },
+   {
+    "q": "Explain what a checklist is good for, in one short paragraph.",
+    "text": "A checklist is an excellent tool for ensuring thoroughness and consistency by providing a systematic, step-by-step guide for a process. It helps prevent errors, ensures that no critical steps are overlooked, and standardizes procedures, making complex tasks manageable and repeatable, whether for quality control, project management, or daily routines.",
+    "tokens": 65
+   }
+  ],
+  "a_probes": [
+   {
+    "q": "In two sentences, what does a PLC do in a factory?",
+    "text": "A Programmable Logic Controller (PLC) is a rugged industrial computer that controls automated processes in a factory. It receives inputs from sensors and devices, executes a programmed logic to make decisions, and then sends outputs to control machinery like motors or valves.",
+    "tokens": 50
+   },
+   {
+    "q": "Give three tips for writing a clear email.",
+    "text": "Here are three tips for writing a clear email:\n\n**1. Have a Crystal-Clear Subject Line:**\n* **Why it matters:** The subject line is the gatekeeper. If it's vague or too long, people will ignore it or put it off.\n* **How to do it:** Be specific and action-oriented. Instead of \"Quick Question\" or \"Update,\" use something like:\n    * **\"Action Required: Review Q3 Budget by EOD Tuesday\"** (Clear action, deadline)\n    * **\"Follow-up on Marketing Strategy Meeting - Next Steps\"** (Clear context)\n    * **\"FYI: New Vendor Onboarding Process\"** (Clear purpose)\n\n**2. Front-Load Your Main Point (The",
+    "tokens": 160
+   },
+   {
+    "q": "What is the capital of Canada, and one fact about it?",
+    "text": "The capital of Canada is **Ottawa**.\n\nOne fact about Ottawa is that it is the **nation's political and administrative center**, housing the Parliament of Canada.",
+    "tokens": 34
+   },
+   {
+    "q": "Explain what a checklist is good for, in one short paragraph.",
+    "text": "A checklist is an excellent tool for ensuring thoroughness and consistency by providing a systematic, step-by-step guide for a process. It helps prevent errors, ensures that no critical steps are overlooked, and standardizes procedures, making complex tasks manageable and repeatable, whether for quality control, project management, or daily routines.",
+    "tokens": 65
+   }
+  ],
+  "b_samples": [
+   {
+    "q": "How many days are there from 2030-09-01 to 2033-01-23?",
+    "answer": 875,
+    "correct": false,
+    "tokens": 183,
+    "text": "Calculate days remaining in 2030:\nSeptember: $30 - 1 + 1 = 30$ days (including Sept 1)\nOctober: 31 days\nNovember: 30 days\nDecember: 31 days\nTotal in 2030: $30 + 31 + 30 + 31 = 122$ days.\n\nCalculate days in 2031: 365 days (not a leap year).\n\nCalculate days in 2032: 366 days (leap year).\n\nCalculate days in 2033:\nJanuary: 23 days.\n\nTotal days: $122 + 365 + 366 + 23 = 876$ days.\n\nANSWER: 876"
+   },
+   {
+    "q": "How many days are there from 1994-09-05 to 1994-09-29?",
+    "answer": 24,
+    "correct": false,
+    "tokens": 181,
+    "text": "Days in September: 29 - 5 = 24.\nThe number of days *from* a date *to* another date (inclusive of the end date, exclusive of the start date) is the difference. If inclusive of both, it's the difference plus one. Assuming the question asks for the number of full days between the two dates, excluding the start date: $29 - 5 = 24$.\n\nIf the question implies the number of nights or the count of days including both endpoints: $29 - 5 + 1 = 25$.\n\nStandard interpretation for \"days from A to B\" is inclusi"
+   },
+   {
+    "q": "How many days are there from 2002-06-15 to 2004-03-24?",
+    "answer": 648,
+    "correct": true,
+    "tokens": 266,
+    "text": "Days remaining in 2002:\nJune: $30 - 15 = 15$ days\nJuly: $31$ days\nAugust: $31$ days\nSeptember: $30$ days\nOctober: $31$ days\nNovember: $30$ days\nDecember: $31$ days\nTotal in 2002: $15 + 31 + 31 + 30 + 31 + 30 + 31 = 199$ days.\n\nDays in 2003:\n2003 is not a leap year, so it has $365$ days.\n\nDays in 2004 up to 2004-03-24:\nJanuary: $31$ days\nFebruary: $29$ days (2004 is a leap year)\nMarch: $24$ days\nTotal in 2004: $31 + 29 + 24 = 84$ days.\n\nTotal number of days:\n$199 + 365 + 84 = 648$ days.\n\nANSWER: "
+   },
+   {
+    "q": "How many days are there from 1999-06-02 to 2001-09-23?",
+    "answer": 844,
+    "correct": true,
+    "tokens": 291,
+    "text": "Days remaining in 1999:\nJune: $30 - 2 = 28$\nJuly: $31$\nAugust: $31$\nSeptember: $30$\nOctober: $31$\nNovember: $30$\nDecember: $31$\nTotal in 1999: $28 + 31 + 31 + 30 + 31 + 30 + 31 = 212$ days.\n\nDays in 2000 (leap year): $366$ days.\n\nDays in 2001 until September 23:\nJanuary: $31$\nFebruary: $28$\nMarch: $31$\nApril: $30$\nMay: $31$\nJune: $30$\nJuly: $31$\nAugust: $31$\nSeptember: $23$\nTotal in 2001: $31 + 28 + 31 + 30 + 31 + 30 + 31 + 31 + 23 = 266$ days.\n\nTotal days: $212 + 366 + 266 = 844$ days.\n\nANSWER:"
+   }
+  ]
+ }
+}

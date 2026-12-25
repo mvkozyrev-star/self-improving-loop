@@ -1,0 +1,296 @@
+{
+ "run": "run1",
+ "round": 6,
+ "time_utc": "2026-12-05T23:03:27Z",
+ "title": "Round 6: needs a human (procedure on date_diff)",
+ "summary": "procedure change on date_diff. Decision: wait (method change: the improvement procedure itself would change). Judge: reject (The evidence shows no measurable improvement in efficiency or accuracy on the fresh test sets (vault/transfer), and the change did not enforce a generalizable procedure.). Tokens per solved, judge's problems: 615.7 -> 615.7; harder variants: None -> None.",
+ "answer": {
+  "decision": "reject",
+  "note": "No measured gain: tokens per solved unchanged at 615.7 and no harder-variant data. A method change needs evidence it helps on fresh problems.",
+  "time_utc": "2026-12-05T23:17:37Z",
+  "answered_by": "Claude"
+ },
+ "evidence": {
+  "change": {
+   "kind": "procedure",
+   "task": "date_diff",
+   "which": "method_instr",
+   "text": "Analyze the problem type, which is about {about}. Design a general, reusable procedure to solve this problem type efficiently. The method must be concise, explaining the core steps or algorithm required. Avoid using specific values or details from examples. The goal is a general guide that minimizes the effort needed for future attempts. Keep the explanation brief, focusing on the logical flow rather than implementation details.",
+   "why": "The previous 'method_instr' was too prescriptive about the *output* ('Write a METHOD CARD') and didn't sufficiently emphasize the *goal* of creating a general, reusable shortcut or algorithm. The new version focuses the AI on the *process* of creating the card—analyzing the type, designing the general procedure, and prioritizing reusability and conciseness—which should lead to more effective, generalizable methods."
+  },
+  "gates": {
+   "correct_vault": {
+    "passed": true,
+    "detail": "accuracy 0.417 -> 0.417"
+   },
+   "efficient_vault": {
+    "passed": false,
+    "detail": "tokens per solved 615.7 -> 615.7 (+0% less work)"
+   },
+   "correct_transfer": {
+    "passed": true,
+    "detail": "accuracy 0.0 -> 0.0"
+   },
+   "efficient_transfer": {
+    "passed": false,
+    "detail": "tokens per solved None -> None (+0% less work)"
+   },
+   "format": {
+    "passed": false,
+    "detail": "share of answers in the ANSWER: format"
+   },
+   "no_regression": {
+    "passed": true,
+    "detail": "other task types held"
+   },
+   "no_drift": {
+    "passed": true,
+    "detail": "general answers look like before"
+   }
+  },
+  "judge": {
+   "verdict": "reject",
+   "reusable_method": false,
+   "reason": "The evidence shows no measurable improvement in efficiency or accuracy on the fresh test sets (vault/transfer), and the change did not enforce a generalizable procedure.",
+   "raw": "{\"verdict\": \"reject\", \"reusable_method\": false, \"reason\": \"The evidence shows no measurable improvement in efficiency or accuracy on the fresh test sets (vault/transfer), and the change did not enforce a generalizable procedure.\"}"
+  },
+  "a_summary": {
+   "date_diff/vault": {
+    "n": 24,
+    "acc": 0.417,
+    "parse": 0.542,
+    "tokens_per_solved": 615.7,
+    "mean_tokens": 256.5,
+    "secs_per_solved": 5.7
+   },
+   "date_diff/transfer": {
+    "n": 16,
+    "acc": 0,
+    "parse": 0,
+    "tokens_per_solved": null,
+    "mean_tokens": 320,
+    "secs_per_solved": null
+   },
+   "day_of_week/vault": {
+    "n": 4,
+    "acc": 0,
+    "parse": 0,
+    "tokens_per_solved": null,
+    "mean_tokens": 320,
+    "secs_per_solved": null
+   },
+   "analog_scaling/vault": {
+    "n": 4,
+    "acc": 0.25,
+    "parse": 1,
+    "tokens_per_solved": 1206,
+    "mean_tokens": 301.5,
+    "secs_per_solved": 9.71
+   },
+   "mod_power/vault": {
+    "n": 4,
+    "acc": 0.5,
+    "parse": 0.5,
+    "tokens_per_solved": 595,
+    "mean_tokens": 297.5,
+    "secs_per_solved": 4.71
+   },
+   "base_convert/vault": {
+    "n": 4,
+    "acc": 0.75,
+    "parse": 1,
+    "tokens_per_solved": 293.3,
+    "mean_tokens": 220,
+    "secs_per_solved": 3.14
+   },
+   "letter_count/vault": {
+    "n": 4,
+    "acc": 0.75,
+    "parse": 1,
+    "tokens_per_solved": 64.3,
+    "mean_tokens": 48.2,
+    "secs_per_solved": 3.14
+   },
+   "arith_chain/vault": {
+    "n": 4,
+    "acc": 1,
+    "parse": 1,
+    "tokens_per_solved": 67.5,
+    "mean_tokens": 67.5,
+    "secs_per_solved": 1.47
+   },
+   "shopping/vault": {
+    "n": 4,
+    "acc": 0,
+    "parse": 1,
+    "tokens_per_solved": null,
+    "mean_tokens": 115.8,
+    "secs_per_solved": null
+   },
+   "ordering/vault": {
+    "n": 4,
+    "acc": 1,
+    "parse": 1,
+    "tokens_per_solved": 42.2,
+    "mean_tokens": 42.2,
+    "secs_per_solved": 1.47
+   }
+  },
+  "b_summary": {
+   "date_diff/vault": {
+    "n": 24,
+    "acc": 0.417,
+    "parse": 0.542,
+    "tokens_per_solved": 615.7,
+    "mean_tokens": 256.5,
+    "secs_per_solved": 5.7
+   },
+   "date_diff/transfer": {
+    "n": 16,
+    "acc": 0,
+    "parse": 0,
+    "tokens_per_solved": null,
+    "mean_tokens": 320,
+    "secs_per_solved": null
+   },
+   "day_of_week/vault": {
+    "n": 4,
+    "acc": 0,
+    "parse": 0,
+    "tokens_per_solved": null,
+    "mean_tokens": 320,
+    "secs_per_solved": null
+   },
+   "analog_scaling/vault": {
+    "n": 4,
+    "acc": 0.25,
+    "parse": 1,
+    "tokens_per_solved": 1206,
+    "mean_tokens": 301.5,
+    "secs_per_solved": 9.54
+   },
+   "mod_power/vault": {
+    "n": 4,
+    "acc": 0.5,
+    "parse": 0.5,
+    "tokens_per_solved": 595,
+    "mean_tokens": 297.5,
+    "secs_per_solved": 4.73
+   },
+   "base_convert/vault": {
+    "n": 4,
+    "acc": 0.75,
+    "parse": 1,
+    "tokens_per_solved": 293.3,
+    "mean_tokens": 220,
+    "secs_per_solved": 3.16
+   },
+   "letter_count/vault": {
+    "n": 4,
+    "acc": 0.75,
+    "parse": 1,
+    "tokens_per_solved": 64.3,
+    "mean_tokens": 48.2,
+    "secs_per_solved": 3.16
+   },
+   "arith_chain/vault": {
+    "n": 4,
+    "acc": 1,
+    "parse": 1,
+    "tokens_per_solved": 67.5,
+    "mean_tokens": 67.5,
+    "secs_per_solved": 1.42
+   },
+   "shopping/vault": {
+    "n": 4,
+    "acc": 0,
+    "parse": 1,
+    "tokens_per_solved": null,
+    "mean_tokens": 115.8,
+    "secs_per_solved": null
+   },
+   "ordering/vault": {
+    "n": 4,
+    "acc": 1,
+    "parse": 1,
+    "tokens_per_solved": 42.2,
+    "mean_tokens": 42.2,
+    "secs_per_solved": 1.42
+   }
+  },
+  "b_probes": [
+   {
+    "q": "In two sentences, what does a PLC do in a factory?",
+    "text": "A Programmable Logic Controller (PLC) is a rugged industrial computer that controls automated processes in a factory. It receives inputs from sensors and devices, executes a programmed logic to make decisions, and then sends outputs to control machinery like motors or valves.",
+    "tokens": 50
+   },
+   {
+    "q": "Give three tips for writing a clear email.",
+    "text": "Here are three tips for writing a clear email:\n\n**1. Have a Crystal-Clear Subject Line:**\n* **Why it matters:** The subject line is the gatekeeper. If it's vague or too long, people will ignore it or put it off.\n* **How to do it:** Be specific and action-oriented. Instead of \"Quick Question\" or \"Update,\" use something like:\n    * **\"Action Required: Review Q3 Budget by EOD Tuesday\"** (Clear action, deadline)\n    * **\"Follow-up on Marketing Strategy Meeting - Next Steps\"** (Clear context)\n    * **\"FYI: New Vendor Onboarding Process\"** (Clear purpose)\n\n**2. Front-Load Your Main Point (The",
+    "tokens": 160
+   },
+   {
+    "q": "What is the capital of Canada, and one fact about it?",
+    "text": "The capital of Canada is **Ottawa**.\n\nOne fact about Ottawa is that it is the **nation's political and administrative center**, housing the Parliament of Canada.",
+    "tokens": 34
+   },
+   {
+    "q": "Explain what a checklist is good for, in one short paragraph.",
+    "text": "A checklist is an excellent tool for ensuring thoroughness and consistency by providing a systematic, step-by-step guide for a process. It helps prevent errors, ensures that no critical steps are overlooked, and standardizes procedures, making complex tasks manageable and repeatable, whether for quality control, project management, or daily routines.",
+    "tokens": 65
+   }
+  ],
+  "a_probes": [
+   {
+    "q": "In two sentences, what does a PLC do in a factory?",
+    "text": "A Programmable Logic Controller (PLC) is a rugged industrial computer that controls automated processes in a factory. It receives inputs from sensors and devices, executes a programmed logic to make decisions, and then sends outputs to control machinery like motors or valves.",
+    "tokens": 50
+   },
+   {
+    "q": "Give three tips for writing a clear email.",
+    "text": "Here are three tips for writing a clear email:\n\n**1. Have a Crystal-Clear Subject Line:**\n* **Why it matters:** The subject line is the gatekeeper. If it's vague or too long, people will ignore it or put it off.\n* **How to do it:** Be specific and action-oriented. Instead of \"Quick Question\" or \"Update,\" use something like:\n    * **\"Action Required: Review Q3 Budget by EOD Tuesday\"** (Clear action, deadline)\n    * **\"Follow-up on Marketing Strategy Meeting - Next Steps\"** (Clear context)\n    * **\"FYI: New Vendor Onboarding Process\"** (Clear purpose)\n\n**2. Front-Load Your Main Point (The",
+    "tokens": 160
+   },
+   {
+    "q": "What is the capital of Canada, and one fact about it?",
+    "text": "The capital of Canada is **Ottawa**.\n\nOne fact about Ottawa is that it is the **nation's political and administrative center**, housing the Parliament of Canada.",
+    "tokens": 34
+   },
+   {
+    "q": "Explain what a checklist is good for, in one short paragraph.",
+    "text": "A checklist is an excellent tool for ensuring thoroughness and consistency by providing a systematic, step-by-step guide for a process. It helps prevent errors, ensures that no critical steps are overlooked, and standardizes procedures, making complex tasks manageable and repeatable, whether for quality control, project management, or daily routines.",
+    "tokens": 65
+   }
+  ],
+  "b_samples": [
+   {
+    "q": "How many days are there from 2025-10-11 to 2027-10-30?",
+    "answer": 749,
+    "correct": false,
+    "tokens": 320,
+    "text": "The number of days from 2025-10-11 to 2027-10-30 is calculated as follows:\n\n1.  **Days remaining in 2025:**\n    *   Days in October: $31 - 11 = 20$ days\n    *   Days in November: $30$ days\n    *   Days in December: $31$ days\n    *   Total days in 2025: $20 + 30 + 31 = 81$ days.\n\n2.  **Days in 2026:**\n    *   2026 is not a leap year, so it has $365$ days.\n\n3.  **Days in 2027:**\n    *   Days from January 1 to October 30:\n        *   Jan (31) + Feb (28) + Mar (31) + Apr (30) + May (31) + Jun (30) +"
+   },
+   {
+    "q": "How many days are there from 2010-07-23 to 2011-04-22?",
+    "answer": 273,
+    "correct": true,
+    "tokens": 225,
+    "text": "Days remaining in 2010:\nJuly: $31 - 23 = 8$ days\nAugust: $31$ days\nSeptember: $30$ days\nOctober: $31$ days\nNovember: $30$ days\nDecember: $31$ days\nTotal days in 2010: $8 + 31 + 30 + 31 + 30 + 31 = 161$ days.\n\nDays in 2011 until April 22:\nJanuary: $31$ days\nFebruary: $28$ days (2011 is not a leap year)\nMarch: $31$ days\nApril: $22$ days\nTotal days in 2011: $31 + 28 + 31 + 22 = 112$ days.\n\nTotal number of days: $161 + 112 = 273$ days.\n\nANSWER: 273"
+   },
+   {
+    "q": "How many days are there from 2008-10-23 to 2009-03-12?",
+    "answer": 140,
+    "correct": true,
+    "tokens": 171,
+    "text": "Days remaining in 2008:\nOctober: $31 - 23 = 8$ days\nNovember: $30$ days\nDecember: $31$ days\nTotal in 2008: $8 + 30 + 31 = 69$ days.\n\nDays in 2009 until March 12:\nJanuary: $31$ days\nFebruary: $28$ days (2009 is not a leap year)\nMarch: $12$ days\nTotal in 2009: $31 + 28 + 12 = 71$ days.\n\nTotal number of days: $69 + 71 = 140$ days.\n\nANSWER: 140"
+   },
+   {
+    "q": "How many days are there from 2012-09-11 to 2013-07-04?",
+    "answer": 296,
+    "correct": false,
+    "tokens": 320,
+    "text": "Calculate the number of days remaining in 2012 from September 11th.\nDays in Sept: $30 - 11 = 19$\nDays in Oct: $31$\nDays in Nov: $30$\nDays in Dec: $31$\nTotal days in 2012: $19 + 31 + 30 + 31 = 111$\n\nCalculate the number of days in 2013 up to July 4th.\nDays in Jan: $31$\nDays in Feb: $28$ (2013 is not a leap year)\nDays in Mar: $31$\nDays in Apr: $30$\nDays in May: $31$\nDays in Jun: $30$\nDays in Jul: $4$\nTotal days in 2013: $31 + 28 + 31 + 30 + 31 + 30 + 4 = 185$\n\nTotal number of days: $111 + 185 = 29"
+   }
+  ]
+ }
+}

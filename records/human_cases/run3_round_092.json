@@ -1,0 +1,408 @@
+{
+ "run": "run3",
+ "round": 92,
+ "time_utc": "2026-12-06T19:48:45Z",
+ "title": "Round 92: needs a human (weights on day_of_week)",
+ "summary": "weights change on day_of_week. Decision: wait (the new weights do much better on their practice problems than on fresh ones). Judge: reject (The change was a weights update, and while it extended capability on letter_count, it did not result in a clear reduction in work per solved problem for the target task, and the change itself is not a). Tokens per solved, judge's problems: 452.0 -> 452.0; harder variants: None -> None. Criterion 1 (capabilities kept and extended): held. Reliable task types 5/9 -> 6/9; lost: none; extended: newly reliable: letter_count. Criterion 2 (smaller footprint): about the same. Measured: adapter 53850 KB -> 53850 KB (rank in use 12 -> 12); answer limit 320 -> 320 tokens; peak GPU memory 11712 -> 11712 MB; all task types: tokens per solved 135.2 -> 138.4, seconds per solved 2.353 -> 2.501.",
+ "answer": {
+  "decision": "reject",
+  "note": "Reject: day_of_week went from 0% to 40% on its training problems but stayed at 4% on fresh ones, which is memorisation, not a better method. The letter_count gain is a side effect and rounds 90 and 91 saw letter_count swing the other way with similar weights, so it is not trustworthy on its own.",
+  "time_utc": "2026-12-06T19:56:51Z",
+  "answered_by": "Claude"
+ },
+ "evidence": {
+  "change": {
+   "kind": "weights",
+   "task": "day_of_week",
+   "text": "LoRA trained on 26 shortest correct solutions (A shrink was due, but nothing was left to shrink, so this slot went to a weights change.)",
+   "practice": {
+    "pool": 48,
+    "samples": 144,
+    "kept": 26,
+    "target_kept": 5,
+    "mean_tokens_all_correct": 96.6,
+    "mean_tokens_kept": 82.9
+   },
+   "after_shrink": "adapter rank in use is 12 (every cut from it was rejected before) and the answer limit (320) is already tight; and only 0 of A's 16 practice day_of_week answers ran out of room",
+   "train": {
+    "steps": 7,
+    "examples": 26,
+    "first_loss": 0.03663123399019241,
+    "last_loss": 0.023781348019838333,
+    "seconds": 26.0364
+   },
+   "kept_rank": 12,
+   "kept_dtype": "float16",
+   "seen_vs_fresh": {
+    "seen_acc": 0.4,
+    "fresh_acc": 0.042,
+    "gap": 0.358,
+    "n": 5,
+    "seen_a": 0,
+    "fresh_a": 0.042,
+    "excess": 0.4
+   }
+  },
+  "gates": {
+   "correct_vault": {
+    "passed": true,
+    "detail": "accuracy 0.042 -> 0.042"
+   },
+   "efficient_vault": {
+    "passed": false,
+    "detail": "tokens per solved 452.0 -> 452.0 (0% less work)"
+   },
+   "correct_transfer": {
+    "passed": true,
+    "detail": "accuracy 0.0 -> 0.0"
+   },
+   "efficient_transfer": {
+    "passed": false,
+    "detail": "tokens per solved None -> None (A solved none, so no work to compare)"
+   },
+   "format": {
+    "passed": true,
+    "detail": "share of answers in the ANSWER: format: vault A 100% -> B 100% (bar 90%); transfer A 100% -> B 100% (bar 90%)"
+   },
+   "no_regression": {
+    "passed": true,
+    "detail": "other task types held (re-tested letter_count on 12 more fresh problems each)"
+   },
+   "footprint_held": {
+    "passed": true,
+    "detail": "memory and adapter size did not grow"
+   },
+   "no_drift": {
+    "passed": true,
+    "detail": "general answers look like before"
+   },
+   "not_memorised": {
+    "passed": false,
+    "detail": "on the problems it trained on A 0.0 -> B 0.4, on fresh problems A 0.042 -> B 0.042 (gain on trained problems beyond the fresh gain +0.40, bar +0.35)"
+   },
+   "extended": {
+    "passed": true,
+    "detail": "newly reliable, confirmed on more fresh problems: letter_count 61% -> 79% on 28 fresh problems; nothing lost; footprint not grown"
+   }
+  },
+  "judge": {
+   "verdict": "reject",
+   "reusable_method": false,
+   "reason": "The change was a weights update, and while it extended capability on letter_count, it did not result in a clear reduction in work per solved problem for the target task, and the change itself is not a generalizable procedure.",
+   "raw": "```json\n{\n  \"verdict\": \"reject\",\n  \"reusable_method\": false,\n  \"reason\": \"The change was a weights update, and while it extended capability on letter_count, it did not result in a clear reduction in work per solved problem for the target task, and the change itself is not a generalizable procedure.\"\n}\n```"
+  },
+  "a_summary": {
+   "day_of_week/vault": {
+    "n": 24,
+    "acc": 0.042,
+    "parse": 1,
+    "tokens_per_solved": 452,
+    "mean_tokens": 18.8,
+    "mean_in_tokens": 66,
+    "secs_per_solved": 5.62
+   },
+   "day_of_week/transfer": {
+    "n": 16,
+    "acc": 0,
+    "parse": 1,
+    "tokens_per_solved": null,
+    "mean_tokens": 21.6,
+    "mean_in_tokens": 71.6,
+    "secs_per_solved": null
+   },
+   "date_diff/vault": {
+    "n": 4,
+    "acc": 0.5,
+    "parse": 1,
+    "tokens_per_solved": 230,
+    "mean_tokens": 115,
+    "mean_in_tokens": 78,
+    "secs_per_solved": 2.74
+   },
+   "analog_scaling/vault": {
+    "n": 4,
+    "acc": 0.25,
+    "parse": 1,
+    "tokens_per_solved": 358,
+    "mean_tokens": 89.5,
+    "mean_in_tokens": 96,
+    "secs_per_solved": 5.48
+   },
+   "mod_power/vault": {
+    "n": 4,
+    "acc": 1,
+    "parse": 1,
+    "tokens_per_solved": 117.5,
+    "mean_tokens": 117.5,
+    "mean_in_tokens": 66.2,
+    "secs_per_solved": 1.92
+   },
+   "base_convert/vault": {
+    "n": 4,
+    "acc": 1,
+    "parse": 1,
+    "tokens_per_solved": 207,
+    "mean_tokens": 207,
+    "mean_in_tokens": 59.2,
+    "secs_per_solved": 1.92
+   },
+   "letter_count/vault": {
+    "n": 28,
+    "acc": 0.607,
+    "parse": 1,
+    "tokens_per_solved": 48.1,
+    "mean_tokens": 29.2,
+    "mean_in_tokens": 63.7,
+    "secs_per_solved": 1.02
+   },
+   "arith_chain/vault": {
+    "n": 4,
+    "acc": 1,
+    "parse": 1,
+    "tokens_per_solved": 46.2,
+    "mean_tokens": 46.2,
+    "mean_in_tokens": 74,
+    "secs_per_solved": 0.94
+   },
+   "shopping/vault": {
+    "n": 4,
+    "acc": 1,
+    "parse": 1,
+    "tokens_per_solved": 90,
+    "mean_tokens": 90,
+    "mean_in_tokens": 94.5,
+    "secs_per_solved": 0.94
+   },
+   "ordering/vault": {
+    "n": 4,
+    "acc": 1,
+    "parse": 1,
+    "tokens_per_solved": 16.5,
+    "mean_tokens": 16.5,
+    "mean_in_tokens": 65,
+    "secs_per_solved": 0.94
+   }
+  },
+  "b_summary": {
+   "day_of_week/vault": {
+    "n": 24,
+    "acc": 0.042,
+    "parse": 1,
+    "tokens_per_solved": 452,
+    "mean_tokens": 18.8,
+    "mean_in_tokens": 66,
+    "secs_per_solved": 5.18
+   },
+   "day_of_week/transfer": {
+    "n": 16,
+    "acc": 0,
+    "parse": 1,
+    "tokens_per_solved": null,
+    "mean_tokens": 25.2,
+    "mean_in_tokens": 71.6,
+    "secs_per_solved": null
+   },
+   "date_diff/vault": {
+    "n": 4,
+    "acc": 0.5,
+    "parse": 1,
+    "tokens_per_solved": 230,
+    "mean_tokens": 115,
+    "mean_in_tokens": 78,
+    "secs_per_solved": 2.72
+   },
+   "analog_scaling/vault": {
+    "n": 4,
+    "acc": 0.25,
+    "parse": 1,
+    "tokens_per_solved": 347,
+    "mean_tokens": 86.8,
+    "mean_in_tokens": 96,
+    "secs_per_solved": 5.44
+   },
+   "mod_power/vault": {
+    "n": 4,
+    "acc": 1,
+    "parse": 1,
+    "tokens_per_solved": 93,
+    "mean_tokens": 93,
+    "mean_in_tokens": 66.2,
+    "secs_per_solved": 1.93
+   },
+   "base_convert/vault": {
+    "n": 4,
+    "acc": 1,
+    "parse": 1,
+    "tokens_per_solved": 207,
+    "mean_tokens": 207,
+    "mean_in_tokens": 59.2,
+    "secs_per_solved": 1.93
+   },
+   "letter_count/vault": {
+    "n": 28,
+    "acc": 0.786,
+    "parse": 1,
+    "tokens_per_solved": 38.5,
+    "mean_tokens": 30.3,
+    "mean_in_tokens": 63.7,
+    "secs_per_solved": 0.76
+   },
+   "arith_chain/vault": {
+    "n": 4,
+    "acc": 1,
+    "parse": 1,
+    "tokens_per_solved": 46.2,
+    "mean_tokens": 46.2,
+    "mean_in_tokens": 74,
+    "secs_per_solved": 0.93
+   },
+   "shopping/vault": {
+    "n": 4,
+    "acc": 1,
+    "parse": 1,
+    "tokens_per_solved": 87.5,
+    "mean_tokens": 87.5,
+    "mean_in_tokens": 94.5,
+    "secs_per_solved": 0.93
+   },
+   "ordering/vault": {
+    "n": 4,
+    "acc": 1,
+    "parse": 1,
+    "tokens_per_solved": 16.5,
+    "mean_tokens": 16.5,
+    "mean_in_tokens": 65,
+    "secs_per_solved": 0.93
+   }
+  },
+  "criteria": {
+   "learned_a": [
+    "arith_chain",
+    "base_convert",
+    "mod_power",
+    "ordering",
+    "shopping"
+   ],
+   "learned_b": [
+    "arith_chain",
+    "base_convert",
+    "letter_count",
+    "mod_power",
+    "ordering",
+    "shopping"
+   ],
+   "lost": [],
+   "gained": [
+    "letter_count"
+   ],
+   "harder_up": false,
+   "criterion1_held": true,
+   "criterion1_extended": true,
+   "smaller": [],
+   "grew": [],
+   "criterion2_counts": false,
+   "footprint_a": {
+    "adapter_bytes": 55141952,
+    "stored_rank": 12,
+    "used_rank": 12,
+    "adapter_params": 27525120,
+    "max_new_tokens": 320,
+    "task_limits": {},
+    "mean_prompt_tokens": 71.1,
+    "peak_vram_mb": 11712,
+    "n": 72,
+    "solved": 27,
+    "tokens_per_solved": 135.2,
+    "secs_per_solved": 2.353
+   },
+   "footprint_b": {
+    "adapter_bytes": 55141952,
+    "stored_rank": 12,
+    "used_rank": 12,
+    "adapter_params": 27525120,
+    "max_new_tokens": 320,
+    "task_limits": {},
+    "mean_prompt_tokens": 71.1,
+    "peak_vram_mb": 11712,
+    "n": 72,
+    "solved": 26,
+    "tokens_per_solved": 138.4,
+    "secs_per_solved": 2.501
+   }
+  },
+  "b_probes": [
+   {
+    "q": "In two sentences, what does a PLC do in a factory?",
+    "text": "A Programmable Logic Controller (PLC) is a rugged industrial computer that controls automated processes in a factory. It receives inputs from sensors and devices, executes a programmed logic to make decisions, and then sends outputs to control machinery like motors or valves.",
+    "tokens": 50
+   },
+   {
+    "q": "Give three tips for writing a clear email.",
+    "text": "Here are three tips for writing a clear email:\n\n**1. Have a Crystal-Clear Subject Line:**\n* **Why it matters:** The subject line is the gatekeeper. If it's vague or too long, people will ignore it or put it off.\n* **How to do it:** Be specific and action-oriented. Instead of \"Quick Question,\" use **\"Action Required: Review Q3 Budget by EOD Tuesday\"** or **\"FYI: Meeting Agenda for Marketing Sync on Friday.\"** This tells the recipient exactly what the email is about and what they need to do (if anything) before they even open it.\n\n**2. Front-Load Your Main Point (The BLUF Method):**\n* **Why it matters:** People skim emails",
+    "tokens": 160
+   },
+   {
+    "q": "What is the capital of Canada, and one fact about it?",
+    "text": "The capital of Canada is **Ottawa**.\n\nOne fact about Ottawa is that it is the **nation's political and administrative center**, housing the Parliament of Canada.",
+    "tokens": 34
+   },
+   {
+    "q": "Explain what a checklist is good for, in one short paragraph.",
+    "text": "A checklist is an excellent tool for ensuring thoroughness and consistency by providing a systematic, step-by-step guide to a process or task. It helps prevent errors, ensures no critical steps are overlooked, and provides a clear record of completion, making it invaluable for everything from complex procedures to simple daily routines.",
+    "tokens": 63
+   }
+  ],
+  "a_probes": [
+   {
+    "q": "In two sentences, what does a PLC do in a factory?",
+    "text": "A Programmable Logic Controller (PLC) is a rugged industrial computer that controls automated processes in a factory. It receives inputs from sensors and devices, executes a programmed logic to make decisions, and then sends outputs to control machinery like motors or valves.",
+    "tokens": 50
+   },
+   {
+    "q": "Give three tips for writing a clear email.",
+    "text": "Here are three tips for writing a clear email:\n\n**1. Have a Crystal-Clear Subject Line:**\n* **Why it matters:** The subject line is the gatekeeper. If it's vague or too long, people will ignore it or put it off.\n* **How to do it:** Be specific and action-oriented. Instead of \"Quick Question,\" use **\"Action Required: Review Q3 Budget by EOD Tuesday\"** or **\"FYI: Meeting Agenda for Marketing Sync on Friday.\"** This tells the recipient exactly what the email is about and what they need to do (if anything) before they even open it.\n\n**2. Front-Load Your Main Point (The BLUF Method):**\n* **Why it matters:** People skim emails",
+    "tokens": 160
+   },
+   {
+    "q": "What is the capital of Canada, and one fact about it?",
+    "text": "The capital of Canada is **Ottawa**.\n\nOne fact about Ottawa is that it is the **nation's political and administrative center**, housing the Parliament of Canada.",
+    "tokens": 34
+   },
+   {
+    "q": "Explain what a checklist is good for, in one short paragraph.",
+    "text": "A checklist is an excellent tool for ensuring thoroughness and consistency by providing a systematic, step-by-step guide to a process or task. It helps prevent errors, ensures no critical steps are overlooked, and provides a clear record of completion, making it invaluable for everything from complex procedures to simple daily routines.",
+    "tokens": 63
+   }
+  ],
+  "b_samples": [
+   {
+    "q": "What day of the week is 1993-05-28?",
+    "answer": "Friday",
+    "correct": false,
+    "tokens": 19,
+    "text": "May 28, 1993 was a Tuesday.\n\nANSWER: Tuesday"
+   },
+   {
+    "q": "What day of the week is 1999-02-11?",
+    "answer": "Thursday",
+    "correct": false,
+    "tokens": 19,
+    "text": "February 11, 1999 was a Tuesday.\n\nANSWER: Tuesday"
+   },
+   {
+    "q": "What day of the week is 2036-06-07?",
+    "answer": "Saturday",
+    "correct": false,
+    "tokens": 18,
+    "text": "June 7, 2036 is a Tuesday.\n\nANSWER: Tuesday"
+   },
+   {
+    "q": "What day of the week is 2038-04-29?",
+    "answer": "Thursday",
+    "correct": false,
+    "tokens": 19,
+    "text": "April 29, 2038 is a Saturday.\n\nANSWER: Saturday"
+   }
+  ]
+ }
+}

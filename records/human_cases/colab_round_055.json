@@ -1,0 +1,405 @@
+{
+ "run": "colab",
+ "round": 55,
+ "time_utc": "2026-12-25T00:29:07Z",
+ "title": "Round 55: needs a human (procedure on analog_scaling)",
+ "summary": "procedure change on analog_scaling. Decision: wait (the judge and the measured numbers disagree: the judge said accept, the first use of the new procedure did not show a real gain). Judge: accept (Criterion 1 held as no tasks were lost, and Criterion 2 held as tokens per solved problem decreased significantly for the target task. The procedure teaches a general algorithm for linear scaling.). Tokens per solved, judge's problems: 934.2 -> 1005.2; harder variants: 1113.2 -> 249.7. Criterion 1 (capabilities kept and extended): held. Reliable task types 8/9 -> 8/9; lost: none; extended: solves more of the harder analog_scaling problems. Criterion 2 (smaller footprint): smaller: tokens per solved problem. Measured: adapter 13528 KB -> 13528 KB (rank in use 3 -> 3); answer limit 320 -> 320 tokens; programs run while answering 4 -> 4; peak GPU memory 11803 -> 12097 MB; all task types: tokens per solved 320.1 -> 227.1, seconds per solved 6.176 -> 2.645.",
+ "answer": {
+  "decision": "reject",
+  "note": "No gain on fresh normal problems (accuracy 21% to 17%, 8% more tokens); only the harder set improved, so A stays v13.",
+  "time_utc": "2026-12-25T00:56:58Z",
+  "answered_by": "Claude"
+ },
+ "evidence": {
+  "change": {
+   "kind": "procedure",
+   "task": "analog_scaling",
+   "which": "method_instr",
+   "text": "Analyze the problem to determine the required solution type. If the problem requires a general procedure, outline a step-by-step algorithm. If it requires a specific calculation or pattern, define the necessary logic. Prioritize reusable, generalized steps over case-specific solutions. Ensure the procedure is concise and directly applicable to any instance of this problem type, minimizing extraneous explanation.\nProblem type: {about}",
+   "why": "The recent rejections suggest that previous attempts either introduced overly complex structures or failed to create a sufficiently general and concise procedure. The goal is to enforce a strict focus on creating a reusable, minimal algorithm for the problem type, directly addressing the 'as little work as possible' constraint.",
+   "repeat_of": null,
+   "searches": [],
+   "trial": {
+    "kind": "method",
+    "task": "analog_scaling",
+    "text": "**Linear Scaling Algorithm**\n\n**Inputs:** Input value ($X_{\\text{in}}$), input range ($\\text{Min/Max}$), output range ($\\text{Min/Max}$), precision ($P$).\n\n**Procedure:**\n\n1.  Calculate Input Range: $\\text{Input Range} = X_{\\text{max}} - X_{\\text{min}}$.\n2.  Calculate Output Range: $\\text{Output Range} = Y_{\\text{max}} - Y_{\\text{min}}$.\n3.  Calculate Normalized Input Position (Ratio): $\\text{Ratio} = (X_{\\text{in}} - X_{\\text{min}}) / \\text{Input Range}$. (Handle zero input range).\n4.  Calculate Scaled Output: $\\text{Result} = Y_{\\text{min}} + (\\text{Ratio} \\times \\text{Output Range})$.\n5.  Finalize: Round $\\text{Result}$ to $P$ decimal places.",
+    "card_check": {
+     "n": 16,
+     "base_parsed": 16,
+     "base_correct": 3,
+     "card_parsed": 16,
+     "card_cut": 0,
+     "card_correct": 3,
+     "revised": false
+    },
+    "searches": []
+   }
+  },
+  "gates": {
+   "correct_vault": {
+    "passed": false,
+    "detail": "accuracy 0.208 -> 0.167"
+   },
+   "efficient_vault": {
+    "passed": false,
+    "detail": "tokens per solved 934.2 -> 1005.2 (8% more work)"
+   },
+   "correct_transfer": {
+    "passed": true,
+    "detail": "accuracy 0.25 -> 0.938"
+   },
+   "efficient_transfer": {
+    "passed": true,
+    "detail": "tokens per solved 1113.2 -> 249.7 (78% less work)"
+   },
+   "format": {
+    "passed": true,
+    "detail": "share of answers in the ANSWER: format: vault A 100% -> B 100% (bar 90%); transfer A 75% -> B 100% (bar 75%)"
+   },
+   "no_regression": {
+    "passed": true,
+    "detail": "other task types held"
+   },
+   "footprint_held": {
+    "passed": true,
+    "detail": "memory and adapter size did not grow"
+   },
+   "no_drift": {
+    "passed": true,
+    "detail": "general answers look like before"
+   },
+   "general_card": {
+    "passed": true,
+    "detail": "74 words; copied answers: none"
+   }
+  },
+  "judge": {
+   "verdict": "accept",
+   "reusable_method": true,
+   "reason": "Criterion 1 held as no tasks were lost, and Criterion 2 held as tokens per solved problem decreased significantly for the target task. The procedure teaches a general algorithm for linear scaling.",
+   "raw": "```json\n{\n  \"verdict\": \"accept\",\n  \"reusable_method\": true,\n  \"reason\": \"Criterion 1 held as no tasks were lost, and Criterion 2 held as tokens per solved problem decreased significantly for the target task. The procedure teaches a general algorithm for linear scaling.\"\n}\n```"
+  },
+  "a_summary": {
+   "analog_scaling/vault": {
+    "n": 24,
+    "acc": 0.208,
+    "parse": 1,
+    "tokens_per_solved": 934.2,
+    "mean_tokens": 194.6,
+    "mean_in_tokens": 240.6,
+    "secs_per_solved": 19.75
+   },
+   "analog_scaling/transfer": {
+    "n": 16,
+    "acc": 0.25,
+    "parse": 0.75,
+    "tokens_per_solved": 1113.2,
+    "mean_tokens": 278.3,
+    "mean_in_tokens": 236.1,
+    "secs_per_solved": 19.41
+   },
+   "day_of_week/vault": {
+    "n": 4,
+    "acc": 1,
+    "parse": 1,
+    "tokens_per_solved": 66,
+    "mean_tokens": 66,
+    "mean_in_tokens": 133,
+    "secs_per_solved": 2.91
+   },
+   "date_diff/vault": {
+    "n": 4,
+    "acc": 1,
+    "parse": 1,
+    "tokens_per_solved": 147.5,
+    "mean_tokens": 147.5,
+    "mean_in_tokens": 78,
+    "secs_per_solved": 2.58
+   },
+   "mod_power/vault": {
+    "n": 4,
+    "acc": 0.75,
+    "parse": 0.75,
+    "tokens_per_solved": 249,
+    "mean_tokens": 186.8,
+    "mean_in_tokens": 65.8,
+    "secs_per_solved": 3.16
+   },
+   "base_convert/vault": {
+    "n": 4,
+    "acc": 1,
+    "parse": 1,
+    "tokens_per_solved": 194.2,
+    "mean_tokens": 194.2,
+    "mean_in_tokens": 59.2,
+    "secs_per_solved": 2.37
+   },
+   "letter_count/vault": {
+    "n": 4,
+    "acc": 1,
+    "parse": 1,
+    "tokens_per_solved": 34.2,
+    "mean_tokens": 34.2,
+    "mean_in_tokens": 63.8,
+    "secs_per_solved": 2.37
+   },
+   "arith_chain/vault": {
+    "n": 4,
+    "acc": 1,
+    "parse": 1,
+    "tokens_per_solved": 49.2,
+    "mean_tokens": 49.2,
+    "mean_in_tokens": 71.5,
+    "secs_per_solved": 1.18
+   },
+   "shopping/vault": {
+    "n": 4,
+    "acc": 0.75,
+    "parse": 1,
+    "tokens_per_solved": 170,
+    "mean_tokens": 127.5,
+    "mean_in_tokens": 98.8,
+    "secs_per_solved": 1.57
+   },
+   "ordering/vault": {
+    "n": 4,
+    "acc": 1,
+    "parse": 1,
+    "tokens_per_solved": 34.8,
+    "mean_tokens": 34.8,
+    "mean_in_tokens": 65,
+    "secs_per_solved": 1.18
+   }
+  },
+  "b_summary": {
+   "analog_scaling/vault": {
+    "n": 24,
+    "acc": 0.167,
+    "parse": 1,
+    "tokens_per_solved": 1005.2,
+    "mean_tokens": 167.5,
+    "mean_in_tokens": 306.6,
+    "secs_per_solved": 9.07
+   },
+   "analog_scaling/transfer": {
+    "n": 16,
+    "acc": 0.938,
+    "parse": 1,
+    "tokens_per_solved": 249.7,
+    "mean_tokens": 234.1,
+    "mean_in_tokens": 302.1,
+    "secs_per_solved": 2.18
+   },
+   "day_of_week/vault": {
+    "n": 4,
+    "acc": 1,
+    "parse": 1,
+    "tokens_per_solved": 66,
+    "mean_tokens": 66,
+    "mean_in_tokens": 133,
+    "secs_per_solved": 2.41
+   },
+   "date_diff/vault": {
+    "n": 4,
+    "acc": 1,
+    "parse": 1,
+    "tokens_per_solved": 147.5,
+    "mean_tokens": 147.5,
+    "mean_in_tokens": 78,
+    "secs_per_solved": 2.11
+   },
+   "mod_power/vault": {
+    "n": 4,
+    "acc": 0.75,
+    "parse": 0.75,
+    "tokens_per_solved": 249,
+    "mean_tokens": 186.8,
+    "mean_in_tokens": 65.8,
+    "secs_per_solved": 3.15
+   },
+   "base_convert/vault": {
+    "n": 4,
+    "acc": 1,
+    "parse": 1,
+    "tokens_per_solved": 194.2,
+    "mean_tokens": 194.2,
+    "mean_in_tokens": 59.2,
+    "secs_per_solved": 2.36
+   },
+   "letter_count/vault": {
+    "n": 4,
+    "acc": 1,
+    "parse": 1,
+    "tokens_per_solved": 34.2,
+    "mean_tokens": 34.2,
+    "mean_in_tokens": 63.8,
+    "secs_per_solved": 2.36
+   },
+   "arith_chain/vault": {
+    "n": 4,
+    "acc": 1,
+    "parse": 1,
+    "tokens_per_solved": 49.2,
+    "mean_tokens": 49.2,
+    "mean_in_tokens": 71.5,
+    "secs_per_solved": 1.19
+   },
+   "shopping/vault": {
+    "n": 4,
+    "acc": 0.75,
+    "parse": 1,
+    "tokens_per_solved": 170,
+    "mean_tokens": 127.5,
+    "mean_in_tokens": 98.8,
+    "secs_per_solved": 1.58
+   },
+   "ordering/vault": {
+    "n": 4,
+    "acc": 1,
+    "parse": 1,
+    "tokens_per_solved": 34.8,
+    "mean_tokens": 34.8,
+    "mean_in_tokens": 65,
+    "secs_per_solved": 1.19
+   }
+  },
+  "criteria": {
+   "learned_a": [
+    "arith_chain",
+    "base_convert",
+    "date_diff",
+    "day_of_week",
+    "letter_count",
+    "mod_power",
+    "ordering",
+    "shopping"
+   ],
+   "learned_b": [
+    "arith_chain",
+    "base_convert",
+    "date_diff",
+    "day_of_week",
+    "letter_count",
+    "mod_power",
+    "ordering",
+    "shopping"
+   ],
+   "lost": [],
+   "gained": [],
+   "harder_up": true,
+   "criterion1_held": true,
+   "criterion1_extended": true,
+   "smaller": [
+    "tokens per solved problem"
+   ],
+   "grew": [],
+   "criterion2_counts": true,
+   "footprint_a": {
+    "adapter_bytes": 13852960,
+    "stored_rank": 3,
+    "used_rank": 3,
+    "adapter_params": 6881280,
+    "max_new_tokens": 320,
+    "task_limits": {},
+    "mean_prompt_tokens": 167.9,
+    "peak_vram_mb": 11803,
+    "n": 72,
+    "solved": 39,
+    "tokens_per_solved": 320.1,
+    "secs_per_solved": 6.176,
+    "tool_bytes": 0,
+    "program_runs": 4
+   },
+   "footprint_b": {
+    "adapter_bytes": 13852960,
+    "stored_rank": 3,
+    "used_rank": 3,
+    "adapter_params": 6881280,
+    "max_new_tokens": 320,
+    "task_limits": {},
+    "mean_prompt_tokens": 204.6,
+    "peak_vram_mb": 12097,
+    "n": 72,
+    "solved": 49,
+    "tokens_per_solved": 227.1,
+    "secs_per_solved": 2.645,
+    "tool_bytes": 0,
+    "program_runs": 4
+   }
+  },
+  "b_probes": [
+   {
+    "q": "In two sentences, what does a PLC do in a factory?",
+    "text": "A Programmable Logic Controller (PLC) is a rugged industrial computer that controls automated processes in a factory. It receives inputs from sensors and devices, executes a programmed logic to make decisions, and then sends outputs to control machinery like motors or valves.",
+    "tokens": 50
+   },
+   {
+    "q": "Give three tips for writing a clear email.",
+    "text": "Here are three tips for writing a clear email:\n\n**1. Have a Crystal-Clear Subject Line:**\n* **Why it matters:** The subject line is the gatekeeper. If it's vague, people will ignore it or put it off.\n* **How to do it:** Be specific and actionable. Instead of \"Quick Question\" or \"Update,\" use something like:\n    * **\"Action Required: Review Q3 Budget by EOD Tuesday\"** (Clear action, deadline)\n    * **\"Follow-up on Marketing Strategy Meeting - Next Steps\"** (Clear context)\n    * **\"FYI: Server Maintenance Scheduled for Friday Night\"** (Clear purpose)\n\n**2. Front-Load Your Main Point (The BLUF Method):",
+    "tokens": 160
+   },
+   {
+    "q": "What is the capital of Canada, and one fact about it?",
+    "text": "The capital of Canada is **Ottawa**.\n\nOne fact about Ottawa is that it is the **nation's political and administrative center**, housing the Parliament of Canada.",
+    "tokens": 34
+   },
+   {
+    "q": "Explain what a checklist is good for, in one short paragraph.",
+    "text": "A checklist is an excellent tool for ensuring thoroughness and consistency by providing a systematic, step-by-step guide for a process. It helps prevent errors, ensures that no critical steps are overlooked, and provides a clear record of completion, making it invaluable for tasks ranging from complex procedures to simple daily routines.",
+    "tokens": 63
+   }
+  ],
+  "a_probes": [
+   {
+    "q": "In two sentences, what does a PLC do in a factory?",
+    "text": "A Programmable Logic Controller (PLC) is a rugged industrial computer that controls automated processes in a factory. It receives inputs from sensors and devices, executes a programmed logic to make decisions, and then sends outputs to control machinery like motors or valves.",
+    "tokens": 50
+   },
+   {
+    "q": "Give three tips for writing a clear email.",
+    "text": "Here are three tips for writing a clear email:\n\n**1. Have a Crystal-Clear Subject Line:**\n* **Why it matters:** The subject line is the gatekeeper. If it's vague, people will ignore it or put it off.\n* **How to do it:** Be specific and actionable. Instead of \"Quick Question\" or \"Update,\" use something like:\n    * **\"Action Required: Review Q3 Budget by EOD Tuesday\"** (Clear action, deadline)\n    * **\"Follow-up on Marketing Strategy Meeting - Next Steps\"** (Clear context)\n    * **\"FYI: Server Maintenance Scheduled for Friday Night\"** (Clear purpose)\n\n**2. Front-Load Your Main Point (The BLUF Method):",
+    "tokens": 160
+   },
+   {
+    "q": "What is the capital of Canada, and one fact about it?",
+    "text": "The capital of Canada is **Ottawa**.\n\nOne fact about Ottawa is that it is the **nation's political and administrative center**, housing the Parliament of Canada.",
+    "tokens": 34
+   },
+   {
+    "q": "Explain what a checklist is good for, in one short paragraph.",
+    "text": "A checklist is an excellent tool for ensuring thoroughness and consistency by providing a systematic, step-by-step guide for a process. It helps prevent errors, ensures that no critical steps are overlooked, and provides a clear record of completion, making it invaluable for tasks ranging from complex procedures to simple daily routines.",
+    "tokens": 63
+   }
+  ],
+  "b_samples": [
+   {
+    "q": "A pressure input maps raw counts 0-32767 linearly to 0-300 psi. The raw value is 9293. What is the pressure in psi, rounded to 2 decimals?",
+    "answer": 85.08,
+    "correct": true,
+    "tokens": 158,
+    "text": "1. Input Range: $32767 - 0 = 32767$.\n2. Output Range: $300 - 0 = 300$.\n3. Ratio: $(9293 - 0) / 32767 = 9293 / 32767 \\approx 0.28361872$.\n4. Scaled Output: $0 + (0.28361872 \\times 300) = 85.085616$.\n5. Finalize: Round to 2 decimals: $85.09$.\n\nANSWER: 85.09"
+   },
+   {
+    "q": "A pressure input maps raw counts 0-32767 linearly to 0-100 psi. The raw value is 27848. What is the pressure in psi, rounded to 2 decimals?",
+    "answer": 84.99,
+    "correct": false,
+    "tokens": 166,
+    "text": "1. Input Range: $32767 - 0 = 32767$.\n2. Output Range: $100 - 0 = 100$.\n3. Ratio: $(27848 - 0) / 32767 = 27848 / 32767 \\approx 0.8527283588$.\n4. Scaled Output: $0 + (0.8527283588 \\times 100) = 85.27283588$.\n5. Finalize: Round to 2 decimals: $85.27$.\n\nANSWER: 85.27"
+   },
+   {
+    "q": "A pressure input maps raw counts 0-32767 linearly to 0-500 psi. The raw value is 5606. What is the pressure in psi, rounded to 2 decimals?",
+    "answer": 85.54,
+    "correct": false,
+    "tokens": 161,
+    "text": "1. Input Range: $32767 - 0 = 32767$.\n2. Output Range: $500 - 0 = 500$.\n3. Ratio: $(5606 - 0) / 32767 = 5606 / 32767 \\approx 0.171003427$.\n4. Scaled Output: $0 + (0.171003427 \\times 500) = 85.5017135$.\n5. Finalize: Round to 2 decimals: $85.50$.\n\nANSWER: 85.50"
+   },
+   {
+    "q": "A pressure input maps raw counts 0-32767 linearly to 0-300 psi. The raw value is 2165. What is the pressure in psi, rounded to 2 decimals?",
+    "answer": 19.82,
+    "correct": true,
+    "tokens": 162,
+    "text": "1. Input Range: $32767 - 0 = 32767$.\n2. Output Range: $300 - 0 = 300$.\n3. Ratio: $(2165 - 0) / 32767 = 2165 / 32767 \\approx 0.066105111$.\n4. Scaled Output: $0 + (0.066105111 \\times 300) \\approx 19.8315333$.\n5. Finalize: Round to 2 decimals: $19.83$.\n\nANSWER: 19.83"
+   }
+  ]
+ }
+}
